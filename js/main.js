@@ -16,6 +16,7 @@ window.addEventListener('resize', schedule);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
 initDownloads();
 initLiveAR();
+openLinkedDesign();
 // language menu and footer links: remember the choice, which the root page uses to pick a language
 const rememberLang = code => { try { localStorage.setItem(LANG_KEY, code); } catch (_) { /* storage unavailable */ } };
 const langSel = $('langSel');

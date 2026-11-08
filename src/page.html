@@ -16,6 +16,7 @@
     </select>
     <a class="btn" href="#ar">{{navAr}}</a>
     <button type="button" class="btn" id="dataBtn">{{btnData}}</button>
+    <button type="button" class="btn" id="phoneBtn" title="{{phoneTip}}" data-url="{{@pageUrl}}">{{btnPhone}}</button>
     <button type="button" class="btn danger" id="clearBtn">{{btnClear}}</button>
     <select class="btn" id="langSel" aria-label="{{langLabel}}" data-env="web">{{@langOptions}}</select>
   </div>
@@ -180,6 +181,7 @@
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <h2 id="dlgTitle"></h2>
     <p class="hint" id="dlgHint"></p>
+    <div class="dlg-qr" id="dlgQR" hidden></div>
     <textarea id="dlgText" spellcheck="false" aria-label="{{dlgTextAria}}"></textarea>
     <p class="dlg-msg" id="dlgMsg"></p>
     <div class="row end">

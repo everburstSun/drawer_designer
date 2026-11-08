@@ -14,7 +14,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const LANGS = ['zh', 'en', 'es', 'de', 'fr', 'ja', 'ko', 'ru', 'ar', 'pt', 'it', 'nl'];
 const SOURCE = 'zh';      // the reference translation every other file is checked against
 const DEFAULT = 'en';     // where the root page sends browsers whose language is not offered
-const SCRIPTS = ['i18n', 'model', 'ar-math', 'drawing', 'panels', 'events', 'preview', 'live-ar', 'main'];
+const SCRIPTS = ['i18n', 'model', 'ar-math', 'drawing', 'panels', 'events', 'preview', 'live-ar', 'qr', 'share', 'main'];
 const LANG_KEY = 'drawer-divider-planner/lang';
 const AUTHOR = 'Simon Sun', YEAR = 2026;
 const COPYRIGHT = `© ${YEAR} ${AUTHOR}`;
@@ -129,7 +129,7 @@ function langPage(S, all, code, tpl) {
   const d = all[code], url = `${S.url}${code}/`, F = FONTS[code] || FONTS.latin;
   const langOptions = LANGS.map(c => `<option value="${c}" lang="${all[c].lang.htmlLang}"${c === code ? ' selected' : ''}>${esc(all[c].lang.name)}</option>`).join('');
   const langLinks = LANGS.map(c => `<a href="../${c}/" hreflang="${all[c].lang.hreflang}" lang="${all[c].lang.htmlLang}" data-lang="${c}"${c === code ? ' aria-current="page"' : ''}>${esc(all[c].lang.name)}</a>`).join('');
-  const body = fill(tpl.replace(/^<!--[\s\S]*?-->\n/, ''), d.page, { langOptions, langLinks, copyright: esc(COPYRIGHT) }, code);
+  const body = fill(tpl.replace(/^<!--[\s\S]*?-->\n/, ''), d.page, { langOptions, langLinks, copyright: esc(COPYRIGHT), pageUrl: esc(url) }, code);
   const ld = {
     '@context': 'https://schema.org', '@type': 'WebApplication', name: d.page.h1, url, description: d.meta.description,
     inLanguage: d.lang.htmlLang, applicationCategory: 'DesignApplication', operatingSystem: 'Any',

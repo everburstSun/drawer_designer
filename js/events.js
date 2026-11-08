@@ -156,13 +156,19 @@ $('clearBtn').addEventListener('click', () => {
   if (!state.groups.length) return;
   state.groups = []; ui.sel = null; ui.comp = null; commit(); renderAll(); toast(t('toast.cleared'));
 });
-function exportText() {
+function exportData() {
   const { W, D, H, defT, gap, stockLen, kerf } = state;
   // board references are written by group index so they survive renumbering on import
   const idx = new Map(state.groups.map((g, i) => [g.id, i]));
   const toIdx = r => { const m = REF_RE.exec(r || ''); return !m ? r : idx.has(Number(m[1])) ? `i:${idx.get(Number(m[1]))}:${m[2]}` : 'wall'; };
   const groups = state.groups.map(({ id, base, ...g }) => ({ ...g, aRef: toIdx(g.aRef), bRef: toIdx(g.bRef), posRef: toIdx(g.posRef) }));
-  return JSON.stringify({ app: 'drawer-dividers', version: 2, W, D, H, defT, gap, stockLen, kerf, groups }, null, 2);
+  return { app: 'drawer-dividers', version: 2, W, D, H, defT, gap, stockLen, kerf, groups };
+}
+const exportText = () => JSON.stringify(exportData(), null, 2);
+// replaces the layout with an exported one (pasted text or a phone link); undo brings the old one back
+function importDesign(o) {
+  state = normState({ ...o, snap: state.snap, sample: null });
+  ui.sel = null; ui.comp = null; commit(); renderAll();
 }
 function cutText() {
   const lines = [t('copy.head', { W: fmt(state.W), D: fmt(state.D), H: fmt(state.H) }), ''];
@@ -172,8 +178,12 @@ function cutText() {
   });
   return lines.join('\n');
 }
-function openDlg(title, hint, text, canImport) {
+// qr: { svg, px } shows a QR code above a read-only text
+function openDlg(title, hint, text, canImport, qr) {
   $('dlgTitle').textContent = title; $('dlgHint').textContent = hint; $('dlgText').value = text; $('dlgMsg').textContent = '';
+  const box = $('dlgQR');
+  box.innerHTML = qr ? qr.svg : ''; box.hidden = !qr; box.style.width = qr ? qr.px + 'px' : '';
+  $('dlgText').readOnly = !!qr; $('dlgText').dir = qr ? 'ltr' : ''; $('dlg').classList.toggle('qr', !!qr);
   $('dlgImport').hidden = !canImport; $('dlg').hidden = false; $('dlgText').focus(); $('dlgText').select();
 }
 function closeDlg() { $('dlg').hidden = true; }
@@ -193,8 +203,7 @@ $('dlgImport').addEventListener('click', () => {
   try {
     const o = JSON.parse($('dlgText').value);
     if (!o || typeof o !== 'object' || !Array.isArray(o.groups)) throw new Error('bad');
-    state = normState({ ...o, snap: state.snap, sample: null });
-    ui.sel = null; ui.comp = null; commit(); renderAll(); closeDlg();
+    importDesign(o); closeDlg();
     toast(t('toast.imported', { n: state.groups.length }));
   } catch (_) { $('dlgMsg').textContent = t('data.bad'); }
 });

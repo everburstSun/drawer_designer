@@ -14,6 +14,7 @@ Try it: <https://drawer.everburstsun.net/>
 - 实景预览：3D 视图，或者按透视把隔板叠进一张抽屉照片。
 - 手机 AR：安卓 Chrome 用 WebXR 把 1:1 尺寸的隔板摆进真实的抽屉；iPhone Safari 一键进入系统的 AR 快速查看。
 - 下载 USDZ / GLB 模型和效果图。设计自动保存在当前浏览器里（localStorage），切换语言不会丢。
+- 扫码在手机上打开：点「手机打开」显示二维码，手机扫码就会打开同一个设计。设计写在链接 `#` 后面，不经过服务器；手机上原来的设计可以用撤销找回。
 
 ## 语言
 
@@ -28,7 +29,7 @@ src/page.html      页面模板：文字写成 {{键名}}，由生成脚本填�
 i18n/<语言>.json    翻译：lang（语言信息）、meta（标题和描述）、page（页面文字）、app（脚本里用到的文字）
 tools/build.mjs    生成脚本（Node.js，无依赖）
 css/style.css      样式（浅色和深色主题、从右到左布局）
-js/                脚本，按 i18n → model → ar-math → drawing → panels → events → preview → live-ar → main 的顺序加载
+js/                脚本，按 i18n → model → ar-math → drawing → panels → events → preview → live-ar → qr → share → main 的顺序加载
 og/<语言>.png       分享卡片（1200 × 630）
 favicon.svg、apple-touch-icon.png
 
